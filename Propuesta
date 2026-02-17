@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti 💜</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #0f001a, #1a0033, #000);
+  color: white;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.screen {
+  position: absolute;
+  width: 90%;
+  max-width: 420px;
+  background: rgba(30, 0, 60, 0.35);
+  backdrop-filter: blur(12px);
+  border-radius: 25px;
+  padding: 30px;
+  text-align: center;
+  display: none;
+  animation: fadeIn 1.2s ease;
+  z-index: 10;
+  border: 1px solid rgba(155, 89, 255, 0.3);
+}
+
+.screen.active {
+  display: block;
+}
+
+h1 {
+  margin-bottom: 15px;
+  color: #c084fc;
+  text-shadow: 0 0 15px rgba(192, 132, 252, 0.7);
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #ffffff;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.open-btn {
+  background: #c084fc;
+  color: #0f001a;
+  font-weight: 600;
+}
+
+.open-btn:hover {
+  background: #b06fea;
+  transform: scale(1.05);
+}
+
+.buttons {
+  position: relative;
+  height: 220px;
+  width: 100%;
+  margin-top: 35px;
+}
+
+.btn-yes {
+  background: #ffffff;
+  color: #9b59ff;
+  position: relative;
+  z-index: 5;
+  font-weight: bold;
+}
+
+.btn-no {
+  background: #ff9acb;
+  color: white;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+/* Contador de "No" */
+#noCounter {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 5rem;
+  font-weight: bold;
+  color: #c084fc;
+  text-shadow: 0 0 20px rgba(192, 132, 252, 0.8);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 5;
+  display: none;
+}
+
+/* Elementos flotantes morados: corazones, flores y tulipanes */
+.purple-float {
+  position: absolute;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.75;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(120vh) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(-30vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Música de fondo -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://files.catbox.moe/3izcjx.mp3" type="audio/mpeg">
+  Tu navegador no soporta audio.
+</audio>
+
+<!-- Contador de No -->
+<div id="noCounter">No 0 veces</div>
+
+<!-- Pantalla 1 -->
+<div class="screen active" id="screen1">
+  <h1>Esto es para ti 💜</h1>
+  <p>
+    Lo hice con mucho cariño…  
+    porque tú eres alguien especial para mí 🫶
+  </p>
+  <button class="open-btn" onclick="openLetter()">Abrir 💌</button>
+</div>
+
+<!-- Pantalla 2 -->
+<div class="screen" id="screen2">
+  <h1>💜</h1>
+  <p>
+    Tal vez no soy perfecto,  
+    pero lo que siento por ti es sincero.  
+    <br><br>
+    Somos amigos, sí…  
+    pero mi corazón quiere algo más.  
+    <br><br>
+    ¿Me darías la oportunidad? 🫣
+  </p>
+
+  <div class="buttons">
+    <button class="btn-yes" id="yesBtn" onclick="sayYes()">Sí 💜</button>
+    <button class="btn-no" id="noBtn" onclick="moveNo()" onmouseover="moveNo()" ontouchstart="moveNo()">No 🙈</button>
+  </div>
+</div>
+
+<!-- Pantalla 3 -->
+<div class="screen" id="screen3">
+  <h1>🥹💜</h1>
+  <p>
+    Sé que ya te dije esto en persona,  
+    que quería que me des la oportunidad de estar contigo…  
+    pero aun así quiero repetírtelo desde el corazón.  
+    <br><br>
+    No te prometo perfección,  
+    pero sí respeto, apoyo y cariño sincero.  
+    Prometo escucharte, cuidarte  
+    y estar para ti en los buenos y malos momentos.  
+    <br><br>
+    Gracias por darme esta oportunidad…  
+    ojalá este sea el inicio de algo muy bonito para los dos ✨💕
+  </p>
+</div>
+
+<script>
+// --- Control de música ---
+const audio = document.getElementById("bgMusic");
+audio.volume = 0.4;
+
+function playMusic() {
+  audio.play().catch(err => console.log("Autoplay bloqueado:", err));
+}
+
+function openLetter() {
+  document.getElementById("screen1").classList.remove("active");
+  document.getElementById("screen2").classList.add("active");
+  playMusic();
+}
+
+let scale = 1.0;
+let moveIntensity = 1.0;
+let noCount = 0;
+const noCounter = document.getElementById("noCounter");
+
+function moveNo() {
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+
+  noCount++;
+  noCounter.textContent = `No ${noCount} ${noCount === 1 ? 'vez' : 'veces'}`;
+  noCounter.style.display = 'block';
+
+  scale += 0.18 + (moveIntensity * 0.05);
+  yesBtn.style.transform = `scale(${scale})`;
+  yesBtn.style.transition = "transform 0.6s ease";
+
+  moveIntensity += 0.5;
+  const angle = Math.random() * Math.PI * 2;
+  const distance = 100 + moveIntensity * 45;
+
+  const x = Math.cos(angle) * distance;
+  const y = Math.sin(angle) * distance;
+
+  noBtn.style.transform = `translate(${x}px, \( {y}px) rotate( \){Math.random()*40 - 20}deg)`;
+  noBtn.style.transition = "transform 0.5s ease-out";
+}
+
+function sayYes() {
+  document.getElementById("screen2").classList.remove("active");
+  document.getElementById("screen3").classList.add("active");
+  noCounter.style.display = 'none';
+}
+
+/* Flotantes morados: corazones, flores y tulipanes que suben y desaparecen */
+function createFloat() {
+  const item = document.createElement("div");
+  item.classList.add("purple-float");
+  
+  // Mezcla de emojis morados
+  const emojis = [
+    '💜', '🌸', '🌷', '💜', '🌺', '🌷', '🪻', '💜', '🌷', '💐'
+  ];
+  item.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+  
+  item.style.left = Math.random() * 100 + "vw";
+  item.style.fontSize = Math.random() * 35 + 20 + "px"; // tamaños variados
+  item.style.animationDuration = Math.random() * 5 + 7 + "s"; // 7-12s para que suban lento
+  item.style.animationDelay = Math.random() * 6 + "s";
+  
+  // Color morado extra para algunos (por si el emoji no es lo suficientemente morado)
+  if (Math.random() > 0.6) {
+    item.style.filter = "hue-rotate(200deg) saturate(1.8)";
+  }
+  
+  document.body.appendChild(item);
+  
+  // Desaparece después de la animación
+  setTimeout(() => item.remove(), 14000);
+}
+setInterval(createFloat, 350); // Más o menos cada 0.35s para flujo constante
+</script>
+
+</body>
+</html>
